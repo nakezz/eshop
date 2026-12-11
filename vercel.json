@@ -9,11 +9,11 @@
             }
         }
     ],
-    "routes":[
+    "routes": [
         {
             "src": "/(.*)",
             "dest": "eshop/wsgi.py"
         }
     ],
-    "installCommand": "bash build.sh"
+    "installCommand": "bash eshop/build.sh"
 }

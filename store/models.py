@@ -26,12 +26,9 @@ class Product(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, default=1)
     description = models.TextField() 
-    ########
-    #####
-    ###
-    ##
+    image = models.ImageField(upload_to='uploads/product/', blank=True, null=True)
     def __str__(self):
-        return f"{self.name} {self.price}"
+        return self.name
 
 class Order(models.Model):
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE)
@@ -43,7 +40,7 @@ class Order(models.Model):
     status = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"{self.customer} {self.product} {self.quantity}"
+        return f"{self.product} - {self.quantity}"
     ###
     ##
     ##
